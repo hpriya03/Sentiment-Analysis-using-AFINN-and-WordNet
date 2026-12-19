@@ -117,4 +117,4 @@ The app plots a **pie chart** showing:
 - % Neutral tweets
 - Total tweet count and breakdown in the legend
 
-*Mini project comparing lexicon-based (AFINN) vs corpus-based (WordNet) sentiment analysis on live Twitter data.*
+
