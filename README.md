@@ -4,9 +4,9 @@
 
 ## Demo
 
-▶️ **[Watch the app running on YouTube](https://www.youtube.com/watch?v=N8VjJi-udO4&t=10s)**
+▶️ **[Watch the original demo on YouTube](https://www.youtube.com/watch?v=N8VjJi-udO4&t=10s)**
 
-> **Note:** This project was built on Twitter's original search API. X (formerly Twitter) has since changed that API and now charges for search, so the video is the easiest way to see the app working.
+*This is an early video from when I first built the project, so the recording is a bit rough, but it shows the app working with live tweets. X (formerly Twitter) has since changed its search API and now charges for it.*
 
 ## What it does
 
