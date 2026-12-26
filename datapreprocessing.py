@@ -14,10 +14,10 @@ pstem = PorterStemmer()
 stop_words = set(stopwords.words('english'))
 
 
-consumer_key="Fx5HJUTIrXMa2KGvuARs2a4QJ"
-consumer_secret="eVQVdmjif7sSBBkziCLPbRbUCLbuifl6xSLgB5Jn6e5drfWOfe"
-access_token="1257959882361196544-qSFoh4fRAK26eQIbZQ4cRzStyABgIS"
-access_token_secret="eVfO2fynnsAFBuSiQxBSnxyE1gmHIAQ6EJhYTjX2lvPim"
+consumer_key="YOUR_CONSUMER_KEY"
+consumer_secret="YOUR_CONSUMER_SECRET"
+access_token="YOUR_ACCESS_TOKEN"
+access_token_secret="YOUR_ACCESS_TOKEN_SECRET"
 
 
 auth=tweepy.OAuthHandler(consumer_key,consumer_secret)

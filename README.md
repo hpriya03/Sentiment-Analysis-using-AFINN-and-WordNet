@@ -2,18 +2,18 @@
 
 > A Python desktop app that fetches live tweets for any search query and analyses their sentiment using two different NLP algorithms (**AFINN** and **WordNet/SentiWordNet**) with results displayed as a pie chart.
 
+## Demo
+
+▶️ **[Watch the app running on YouTube](https://www.youtube.com/watch?v=N8VjJi-udO4&t=10s)**
+
+> **Note:** This project was built on Twitter's original search API. X (formerly Twitter) has since changed that API and now charges for search, so the video is the easiest way to see the app working.
+
 ## What it does
 
 1. Enter a **search query** (e.g. `climate change`, `iPhone`, `elections`)
 2. Enter how many **tweets** to analyse
 3. Choose an algorithm: **AFINN** or **WordNet**
 4. App fetches live tweets via Twitter API, preprocesses them, runs sentiment scoring, and displays a **pie chart** of Positive / Negative / Neutral breakdown
-
-## Demo
-
-▶️ **[Watch demo on YouTube](https://www.youtube.com/watch?v=N8VjJi-udO4&t=10s)**
-
-> *Old demo video - the app works, the narration is... enthusiastic. Bear with it.*
 
 ## How it works
 
@@ -54,6 +54,16 @@ User Input (query + tweet count)
 - Falls back to **lemmatization** then **stemming** if the word isn't found directly
 - Aggregates scores per tweet to determine overall sentiment
 
+### How they compare
+
+| | AFINN | WordNet (SentiWordNet) |
+|---|---|---|
+| Scores | Whole words from a fixed list | Word meanings, based on part of speech |
+| Strength | Fast and simple, made for short social media text | Covers a much larger vocabulary |
+| Weakness | Ignores words that are not on its list | Uses only the most common meaning of a word |
+
+Neither method understands sarcasm or context, so the two can disagree on the same tweets. Running both on one search makes those differences easy to see.
+
 ## Tech Stack
 
 | Component | Library |
@@ -71,12 +81,13 @@ User Input (query + tweet count)
 ### 1. Install dependencies
 
 ```bash
-pip install tweepy afinn nltk pandas matplotlib
+pip install "tweepy<4" afinn nltk pandas matplotlib requests
 ```
 
 ```python
 import nltk
 nltk.download('stopwords')
+nltk.download('punkt')
 nltk.download('averaged_perceptron_tagger')
 nltk.download('sentiwordnet')
 nltk.download('wordnet')
@@ -94,6 +105,8 @@ access_token        = "YOUR_ACCESS_TOKEN"
 access_token_secret = "YOUR_ACCESS_TOKEN_SECRET"
 ```
 
+Keep your keys private and never commit them to GitHub.
+
 ### 3. Run
 
 ```bash
@@ -106,7 +119,7 @@ python main.py
 ├── main.py                         # Tkinter GUI, search input + algorithm buttons
 ├── datapreprocessing.py            # Tweet fetch, text cleaning, AFINN & WordNet logic
 ├── image.png                       # Background image for the GUI
-└── Final code and application/     # Compiled .exe for Windows
+└── Final code and application/     # Copy of the code with the Windows build script (setup.py)
 ```
 
 ## Output
@@ -116,5 +129,3 @@ The app plots a **pie chart** showing:
 - % Negative tweets
 - % Neutral tweets
 - Total tweet count and breakdown in the legend
-
-
